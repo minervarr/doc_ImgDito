@@ -1,0 +1,9 @@
+\chapter{Overview}
+imgDito watermarks pictures on an Android phone and keeps their quality. It does three things.
+\begin{itemize}
+  \item \textbf{Watermark.} A text and/or PNG logo is placed with a chosen opacity and rotation, at one of nine anchor positions or tiled over the whole image. The live preview is produced by the same code as the export, so what is seen is what is saved.
+  \item \textbf{Export images.} The source format and resolution are kept: JPEG is written at quality 98 with 4:4:4 chroma and its EXIF data, PNG is lossless. Files go to \texttt{Pictures/imgDito/} as \texttt{<name>\_wm.<ext>}.
+  \item \textbf{Make a PDF.} One image per page at a 150~dpi page size; JPEG data are embedded byte for byte. Files go to \texttt{Documents/imgDito/imgDito\_<timestamp>.pdf}.
+\end{itemize}
+\section{Using the application}
+Open the application, choose \emph{Add images}, then \emph{Watermark} to set the text, logo and position, and finally \emph{Export images} or \emph{Make PDF}. In the editor, a horizontal swipe moves to the neighbouring image. The application needs the all-files access permission of Android to read and write pictures; if it is missing, the home screen offers a button that opens the right settings page.

@@ -1,0 +1,12 @@
+\chapter{Architecture}
+\section{Layers}
+\begin{description}
+  \item[\texttt{core/}] Pure C++17 image work without any user interface: decoding (\texttt{image\_io}), the watermark renderer (\texttt{watermark}), composition, JPEG/PNG export and the PDF writer (\texttt{pdf\_writer}). Tested on Linux.
+  \item[\texttt{gui/}] The screens (home, editor, export) and the window (\texttt{AppWindow}), drawn with the immediate-mode widgets of vk\_canvas. The UI-free models (\texttt{picker\_model}, \texttt{export\_worker}) are also tested on Linux; the Vulkan screens build only for Android.
+  \item[\texttt{android/}] The Gradle project and the native entry point \texttt{android\_main}.
+  \item[\texttt{framework/}] Submodules: \texttt{vk\_canvas} (drawing, text, widgets and the application shell), \texttt{vulkan\_font\_engine} (fonts; a sibling of vk\_canvas since 2026-12-19) and \texttt{archive\_engine} (file system access).
+\end{description}
+\section{Text}
+All interface text uses the \emph{Sharp} path: a \texttt{RasterFont} (the bundled Inter SemiBold face) baked once per size. The glyphs for the five sizes of the type scale are baked at start and after a window resize. A size not in the list is baked automatically by \texttt{draw()}; the glyph appears on the next frame, which the window arranges through \texttt{Renderer::takeTextAtlasBaked()}. The watermark renderer of the core keeps its own FreeType face loaded from the same file.
+\section{Render on demand}
+The application draws only when something asked for a frame: input, a resize or expose event, a request from the host (\texttt{Host::takeFrameRequest()}), or an event posted by the export thread (progress and completion). When nothing happens the loop blocks inside \texttt{Host::pump()} and uses no CPU or GPU. The previous loop re-armed a frame on every iteration while an export ran; the worker's own progress events now replace that. Three consecutive frames are drawn after each trigger so that the three swap-chain images show the same state, and one more frame is drawn after a thumbnail decode or a glyph bake.

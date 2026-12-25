@@ -1,0 +1,10 @@
+\chapter{Changelog}
+\section{2026-12-19: migration to the refactored framework}
+\begin{itemize}
+  \item \textbf{Submodules.} \texttt{vk\_canvas} moved from \texttt{0e2f09d} to \texttt{959e32f}. The font engine, formerly nested in vk\_canvas, is now its own submodule \texttt{framework/vulkan\_font\_engine} at \texttt{c7e514a} (with FreeType and msdfgen). \texttt{archive\_engine} is unchanged.
+  \item \textbf{Text.} The deprecated \texttt{Canvas} constructor with a font and the stroke font are gone; text goes through \texttt{TextCanvas::of(canvas).useTextAtlas()} with a Sharp \texttt{RasterFont}. \texttt{initMsdf} became \texttt{vce::uploadTextAtlas}, \texttt{msdfReady} became \texttt{vce::textAtlasReady}, and the host bake loop was deleted because missing sizes are baked automatically. The font is opened through the \texttt{VfeAssets} adapter.
+  \item \textbf{Render on demand.} The frame loop follows \texttt{Host::takeFrameRequest()} and baked-text notices; the per-iteration redraw during exports was removed.
+  \item \textbf{Build.} \texttt{FONT\_ENGINE\_DIR}, explicit library targets and the new shader lists (see the build chapter).
+  \item \textbf{Package.} New \texttt{packaging/arch/PKGBUILD} (APKs and \texttt{imgdito-install}).
+  \item \textbf{Result.} Linux Release build with 7 of 7 tests passing (as before); \texttt{assembleDebug} succeeds for both ABIs.
+\end{itemize}

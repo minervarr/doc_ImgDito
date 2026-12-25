@@ -1,0 +1,14 @@
+\chapter{Build and test}
+\section{Linux: core and models}
+\begin{verbatim}
+git submodule update --init --recursive
+cmake -S . -B build-rel -G Ninja -DCMAKE_BUILD_TYPE=Release
+cmake --build build-rel
+ctest --test-dir build-rel
+\end{verbatim}
+Seven tests run (\texttt{harness}, \texttt{image\_io}, \texttt{pdf\_writer}, \texttt{watermark} and the picker and export-worker models). Release enables the 48-megapixel timing test. The PDF tests need \texttt{qpdf} and \texttt{pdfimages} on the path. The Linux build links FreeType from \texttt{framework/vulkan\_font\_engine/third\_party/freetype}.
+\section{Android}
+\begin{verbatim}
+cd android && sh gradlew assembleDebug --no-daemon
+\end{verbatim}
+\texttt{android/CMakeLists.txt} sets \texttt{FONT\_ENGINE\_DIR} to \texttt{framework/vulkan\_font\_engine}, links \texttt{vk\_canvas\_engine}, \texttt{vk\_canvas\_text} and \texttt{vk\_canvas\_ui} explicitly, and compiles the shaders: the canvas shaders (composite, tiling, coverage, overlay, image, shape) from \texttt{vk\_canvas/shaders\_src}, and only \texttt{msdf\_*} and \texttt{glyph\_*} from the font engine.

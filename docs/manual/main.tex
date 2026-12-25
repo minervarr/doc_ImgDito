@@ -1,0 +1,25 @@
+% SPDX-License-Identifier: AGPL-3.0-or-later
+\DocumentMetadata{lang=en, pdfstandard=ua-2, tagging=on}
+\documentclass[mode=long,lang=en]{apa7x}
+
+% Preamble: title page data.
+\title{imgDito: Watermarking Images and Making PDFs on Android}
+\author{nava}
+\affiliation{minervarr}
+\documenttype{User and Developer Manual}
+\submissionnote{Version 0.1.0}
+\duedate{2026-12-19}
+
+\begin{document}
+\maketitle
+\begin{abstract}
+imgDito is an Android application that stamps a text or logo watermark on photographs at full quality and combines images into a watermarked PDF. This manual explains what the application does, how to install it from the Arch Linux package without typing commands beyond one, how the code is organized (an image core tested on Linux and a Vulkan user interface built on the vk\_canvas framework), how to build and test it, and what changed in the migration of 2026-12-19 to the refactored framework (separate font engine, Sharp text path, render on demand).
+\end{abstract}
+\tableofcontents
+
+\include{chapters/01-overview}
+\include{chapters/02-install}
+\include{chapters/03-architecture}
+\include{chapters/04-build}
+\include{chapters/05-changelog}
+\end{document}

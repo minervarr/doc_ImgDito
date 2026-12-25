@@ -1,0 +1,11 @@
+\chapter{Installation}
+\section{From the Arch Linux package}
+The package \texttt{imgdito} contains the application for 64-bit ARM phones and for the x86\_64 Android emulator, plus a small installer. The steps are:
+\begin{enumerate}
+  \item Install the package (\texttt{imgdito-0.1.0-1-any.pkg.tar.zst}) with the system package manager. Its only dependencies, \texttt{android-tools} and \texttt{bash}, are installed automatically.
+  \item On the phone, enable USB debugging and connect it by cable; accept the prompt shown on the phone.
+  \item Start \texttt{imgdito-install}. It detects the processor of the phone, installs the right file and grants the storage permission.
+\end{enumerate}
+If no phone is found, the installer says how to connect it and stops without changing anything.
+\section{Building the package}
+In \texttt{packaging/arch/}, \texttt{makepkg -f} builds the package from the local checkout (submodules included), so it works before and after a push to the remote repository. The variable \texttt{IMGDITO\_SRC} points to another checkout. The build needs the Android SDK and NDK 29.0.14206865 (\texttt{ANDROID\_HOME}) and \texttt{slangc}.
