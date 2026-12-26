@@ -1,11 +1,11 @@
-> SPLIT LAYOUT: this project is now three sibling repositories: `src-image-editor` (sources, build, Android, assets;
-> submodules `framework/archive_engine` -> src-archive-engine and `third_party/libjpeg-turbo`), `doc-image-editor` (this one)
-> and `test-image-editor` (tests). Old paths -> new: `core/tests/*`, `gui/tests/*` -> `test-image-editor/tests/core|gui/*`;
-> `docs/`, `README.md`, `TODO.md` -> `doc-image-editor/`; everything else stays in `src-image-editor` at the same path.
-> Build and test from the test repo: `cmake -S test-image-editor -B build -G Ninja -DCMAKE_BUILD_TYPE=Debug && cmake --build build && ctest --test-dir build`
-> (needs `src-image-editor` with `git submodule update --init --recursive`, plus siblings `src-vulkan-canvas-engine`, `src-vulkan-font-engine`).
+> SPLIT LAYOUT: this project is now three sibling repositories: `src_ImageEditor` (sources, build, Android, assets;
+> submodules `framework/archive_engine` -> src_ArchiveEngine and `third_party/libjpeg-turbo`), `doc_ImageEditor` (this one)
+> and `test_ImageEditor` (tests). Old paths -> new: `core/tests/*`, `gui/tests/*` -> `test_ImageEditor/tests/core|gui/*`;
+> `docs/`, `README.md`, `TODO.md` -> `doc_ImageEditor/`; everything else stays in `src_ImageEditor` at the same path.
+> Build and test from the test repo: `cmake -S test_ImageEditor -B build -G Ninja -DCMAKE_BUILD_TYPE=Debug && cmake --build build && ctest --test-dir build`
+> (needs `src_ImageEditor` with `git submodule update --init --recursive`, plus siblings `src_VkCanvasLbLaw`, `src_VulkanFontEngine`).
 > The text below is the original and still shows the old single-repo commands. The shared engines are now found at
-> `../src-vulkan-canvas-engine`, `../src-vulkan-font-engine`, `../src-vulkan-compute-engine` (override with VK_CANVAS_DIR, FONT_ENGINE_DIR, VKC_DIR).
+> `../src_VkCanvasLbLaw`, `../src_VulkanFontEngine`, `../src_VkCompute` (override with VK_CANVAS_DIR, FONT_ENGINE_DIR, VKC_DIR).
 
 # imgDito
 
